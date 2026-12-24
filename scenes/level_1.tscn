@@ -238,11 +238,12 @@ player2 = NodePath("../players/player 2")
 
 [node name="buttons" type="Node" parent="." unique_id=2062662745]
 
-[node name="red button" parent="buttons" unique_id=1614478065 node_paths=PackedStringArray("platform") instance=ExtResource("13_2aecg")]
+[node name="red button" parent="buttons" unique_id=1614478065 node_paths=PackedStringArray("target") instance=ExtResource("13_2aecg")]
 z_index = 1
 position = Vector2(141, 70)
-platform = NodePath("../../extras/platform")
+target = NodePath("../../extras/platform")
 
-[node name="blue button" parent="buttons" unique_id=89938595 node_paths=PackedStringArray("platform") instance=ExtResource("15_6dial")]
+[node name="blue button" parent="buttons" unique_id=89938595 node_paths=PackedStringArray("target") instance=ExtResource("15_6dial")]
 position = Vector2(123, -90)
-platform = NodePath("../../extras/platform")
+target = NodePath("../../extras/platform")
+required_element = "water"

@@ -11,6 +11,7 @@ config_version=5
 [application]
 
 config/name="Spark & Splash"
+run/main_scene="uid://cbm6b4t3g4ww2"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 
