@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://hs6xeu1w6wup"]
+
+[ext_resource type="Texture2D" uid="uid://ca1jaa3ucu4iy" path="res://assets/jumpers.png" id="1_iqjnj"]
+[ext_resource type="Script" uid="uid://cg6kkfofjl8df" path="res://scenes/jumper_fire.gd" id="1_sjxts"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mel2l"]
+size = Vector2(40, 30)
+
+[node name="jumper fire" type="Area2D" unique_id=192925222]
+script = ExtResource("1_sjxts")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1807559717]
+texture = ExtResource("1_iqjnj")
+region_enabled = true
+region_rect = Rect2(0, 0, 40.216194, 40.133446)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=243920427]
+position = Vector2(0, 5)
+shape = SubResource("RectangleShape2D_mel2l")
