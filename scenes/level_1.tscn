@@ -14,7 +14,9 @@
 [ext_resource type="Texture2D" uid="uid://c0rl5qbgw3i3j" path="res://assets/water.png" id="10_2y5yt"]
 [ext_resource type="PackedScene" uid="uid://bmuavj4uoekdo" path="res://scenes/platform.tscn" id="12_7gny6"]
 [ext_resource type="PackedScene" uid="uid://bgj1cxcn1rrwx" path="res://scenes/red_button.tscn" id="13_2aecg"]
+[ext_resource type="Script" uid="uid://bcenwjpu43fvh" path="res://scenes/acid.gd" id="15_1s4pk"]
 [ext_resource type="PackedScene" uid="uid://db0sfjv0m5uej" path="res://scenes/blue_button.tscn" id="15_6dial"]
+[ext_resource type="Texture2D" uid="uid://chmvlxgr2e3f7" path="res://assets/poision.png" id="16_7nomh"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_4nkto"]
 texture = ExtResource("1_rus8k")
@@ -93,6 +95,9 @@ size = Vector2(121, 38)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3cfvr"]
 size = Vector2(120, 36)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lxoxb"]
+size = Vector2(440, 37)
+
 [node name="level 1" type="Node2D" unique_id=1457964433]
 
 [node name="players" type="Node" parent="." unique_id=781627605]
@@ -116,12 +121,13 @@ layer_0/tile_data = PackedInt32Array(-1769487, 0, 0, -1703950, 0, 1, -1638413, 0
 tile_set = SubResource("TileSet_3cfvr")
 rendering_quadrant_size = 40
 format = 2
-layer_0/tile_data = PackedInt32Array(196594, 196609, 3, 196595, 65537, 0, 196596, 65537, 0, 196597, 65537, 0, 196598, 65537, 0, 196599, 65537, 0, 196603, 65537, 0, 196604, 65537, 0, 196605, 65537, 0, 131073, 65537, 0, 131074, 65537, 0, 131075, 65537, 0, 131076, 65537, 0, 131077, 65537, 0, 131078, 65537, 0, 131079, 131073, 3, 262131, 65537, 3, 262132, 65537, 3, 262133, 65537, 3, 262134, 65537, 3, 262136, 65537, 3, 262137, 65537, 3, 262138, 65537, 3, 262139, 65537, 3, 262140, 65537, 3, 262141, 65537, 3, 262142, 65537, 3, 262143, 65537, 3, 196608, 65537, 3, 196609, 65537, 3, 196610, 65537, 3, 196611, 65537, 3, 196612, 65537, 3, 196615, 196609, 2, 196613, 65537, 3, 196614, 65537, 3, 327667, 1, 0, 327666, 1, 0, 327668, 1, 0, 327669, 1, 0, 327670, 1, 0, 327671, 1, 0, 327672, 1, 0, 327673, 1, 0, 327674, 1, 0, 327675, 1, 0, 327676, 1, 0, 327677, 1, 0, 327678, 1, 0, 327679, 1, 0, 262144, 1, 0, 262145, 1, 0, 262146, 1, 0, 262147, 1, 0, 262148, 1, 0, 262149, 1, 0, 262150, 1, 0, 262151, 1, 0, 131080, 1, 0, 196616, 1, 0, 262152, 1, 0, 262130, 65537, 2, 196593, 1, 0, 262129, 1, 0, 327665, 1, 0, 196592, 1, 0, 262128, 1, 0, 327664, 1, 0, 393200, 1, 0, 393201, 1, 0, 393202, 1, 0, 393203, 1, 0, 393204, 1, 0, 393205, 1, 0, 393206, 1, 0, 393207, 1, 0, 393208, 1, 0, 393209, 1, 0, 393210, 1, 0, 393211, 1, 0, 393212, 1, 0, 393213, 1, 0, 393214, 1, 0, 393215, 1, 0, 327680, 1, 0, 327681, 1, 0, 327682, 1, 0, 327683, 1, 0, 327684, 1, 0, 327685, 1, 0, 327686, 1, 0, 327687, 1, 0, 327688, 1, 0, 262153, 1, 0, 327689, 1, 0, 131081, 1, 0, 196617, 1, 0, -65551, 1, 0, -15, 1, 0, 65521, 1, 0, 131057, 1, 0, -14, 196609, 3, 65522, 196609, 3, 131058, 196609, 3, -65550, 1, 2, -65552, 1, 0, -16, 1, 0, 65520, 1, 0, 131056, 1, 0, -65549, 1, 3, -65548, 1, 3, -65547, 1, 3, -65546, 1, 3, -65545, 1, 3, -65544, 1, 3, -65543, 1, 3, -65542, 1, 3, -65541, 1, 3, -65540, 1, 3, -65539, 1, 3, -65538, 1, 3, -65537, 1, 3, -131072, 1, 3, -131071, 1, 3, -131070, 1, 3, -131069, 131073, 2, 262135, 65537, 3, -131065, 131073, 3, -65529, 131073, 3, 7, 131073, 3, 65543, 131073, 3, -131064, 1, 0, -65528, 1, 0, 8, 1, 0, 65544, 1, 0, -131063, 1, 0, -65527, 1, 0, 9, 1, 0, 65545, 1, 0)
+layer_0/tile_data = PackedInt32Array(196594, 196609, 3, 196595, 65537, 0, 196596, 65537, 0, 196597, 65537, 0, 196598, 65537, 0, 196599, 65537, 0, 196603, 65537, 0, 196604, 65537, 0, 196605, 65537, 0, 131073, 65537, 0, 131074, 65537, 0, 131075, 65537, 0, 131076, 65537, 0, 131077, 65537, 0, 131078, 65537, 0, 131079, 131073, 3, 262131, 65537, 3, 262132, 65537, 3, 262133, 65537, 3, 262134, 65537, 3, 262136, 65537, 3, 262137, 65537, 3, 262138, 65537, 3, 262139, 65537, 3, 262140, 65537, 3, 262141, 65537, 3, 262142, 65537, 3, 262143, 65537, 3, 196608, 65537, 3, 196609, 65537, 3, 196610, 65537, 3, 196611, 65537, 3, 196612, 65537, 3, 196615, 196609, 2, 196613, 65537, 3, 196614, 65537, 3, 327667, 1, 0, 327666, 1, 0, 327668, 1, 0, 327669, 1, 0, 327670, 1, 0, 327671, 1, 0, 327672, 1, 0, 327673, 1, 0, 327674, 1, 0, 327675, 1, 0, 327676, 1, 0, 327677, 1, 0, 327678, 1, 0, 327679, 1, 0, 262144, 1, 0, 262145, 1, 0, 262146, 1, 0, 262147, 1, 0, 262148, 1, 0, 262149, 1, 0, 262150, 1, 0, 262151, 1, 0, 131080, 1, 0, 196616, 1, 0, 262152, 1, 0, 262130, 65537, 2, 196593, 1, 0, 262129, 1, 0, 327665, 1, 0, 196592, 1, 0, 262128, 1, 0, 327664, 1, 0, 393200, 1, 0, 393201, 1, 0, 393202, 1, 0, 393203, 1, 0, 393204, 1, 0, 393205, 1, 0, 393206, 1, 0, 393207, 1, 0, 393208, 1, 0, 393209, 1, 0, 393210, 1, 0, 393211, 1, 0, 393212, 1, 0, 393213, 1, 0, 393214, 1, 0, 393215, 1, 0, 327680, 1, 0, 327681, 1, 0, 327682, 1, 0, 327683, 1, 0, 327684, 1, 0, 327685, 1, 0, 327686, 1, 0, 327687, 1, 0, 327688, 1, 0, 262153, 1, 0, 327689, 1, 0, 131081, 1, 0, 196617, 1, 0, -65551, 1, 0, -15, 1, 0, 65521, 1, 0, 131057, 1, 0, -14, 196609, 3, 65522, 196609, 3, 131058, 196609, 3, -65550, 196609, 3, -65552, 1, 0, -16, 1, 0, 65520, 1, 0, 131056, 1, 0, -65549, 65537, 0, -65548, 65537, 0, -65547, 65537, 0, -65546, 65537, 0, -65545, 65537, 0, -65544, 65537, 0, -65543, 65537, 0, -65542, 65537, 0, -65541, 65537, 0, -65540, 65537, 0, -65539, 65537, 0, -65538, 65537, 0, -65537, 65537, 0, -131072, 65537, 0, -131071, 65537, 0, -131070, 65537, 0, -131069, 131073, 3, 262135, 65537, 3, -131065, 131073, 3, -65529, 131073, 3, 7, 131073, 3, 65543, 131073, 3, -131064, 1, 0, -65528, 1, 0, 8, 1, 0, 65544, 1, 0, -131063, 1, 0, -65527, 1, 0, 9, 1, 0, 65545, 1, 0, -196605, 131073, 2, -196606, 1, 3, -196607, 1, 3, -131083, 1, 3, -131084, 1, 3, -131085, 1, 3, -131086, 196609, 3, -196622, 196609, 3, -262158, 196609, 3, -327694, 196609, 3, -393230, 196609, 3, -458766, 196609, 3, -524302, 196609, 3, -589838, 196609, 3, -524298, 65537, 0, -524297, 65537, 0, -524296, 65537, 0, -524295, 65537, 0, -524294, 65537, 0, -524293, 65537, 0, -524292, 65537, 0, -524291, 65537, 0, -524290, 65537, 0, -524289, 65537, 0, -589824, 65537, 0, -589823, 65537, 0, -589822, 65537, 0, -589821, 65537, 0, -589820, 65537, 0, -589819, 65537, 0, -589818, 65537, 0, -262137, 131073, 3, -327673, 131073, 3, -393209, 131073, 3, -458745, 131073, 3, -524281, 131073, 3, -589817, 131073, 3, -196601, 131073, 3, -196600, 1, 0, -262136, 1, 0, -327672, 1, 0, -393207, 1, 0, -458743, 1, 0, -524279, 1, 0, -589815, 1, 0, -589816, 1, 0, -524280, 1, 0, -327671, 1, 0, -262135, 1, 0, -196599, 1, 0, -393208, 1, 0, -458744, 1, 0, -589834, 1, 3, -589833, 1, 3, -589832, 1, 3, -589831, 1, 3, -589830, 1, 3, -589829, 1, 3, -589828, 1, 3, -589827, 1, 3, -589826, 1, 3, -589825, 1, 3, -655360, 1, 3, -655359, 1, 3, -655358, 1, 3, -655357, 1, 3, -655356, 1, 3, -655355, 1, 3, -655354, 1, 3, -655353, 131073, 3, -655352, 1, 0, -655351, 1, 0, -589840, 1, 0, -524304, 1, 0, -458768, 1, 0, -393232, 1, 0, -327696, 1, 0, -262160, 1, 0, -196624, 1, 0, -131088, 1, 0, -589839, 1, 0, -524303, 1, 0, -458767, 1, 0, -393231, 1, 0, -327695, 1, 0, -262159, 1, 0, -196623, 1, 0, -131087, 1, 0)
 
 [node name="parkour" type="TileMap" parent="tilpmaps" unique_id=1420991429]
 tile_set = SubResource("TileSet_lxoxb")
 rendering_quadrant_size = 40
 format = 2
+layer_0/tile_data = PackedInt32Array(-262145, 0, 0, -327684, 0, 0, -262151, 0, 0, -327690, 0, 0)
 
 [node name="static bodies" type="Node" parent="." unique_id=189869470]
 
@@ -144,16 +150,35 @@ texture = ExtResource("7_15mv3")
 
 [node name="platform" parent="extras" unique_id=2053758029 instance=ExtResource("12_7gny6")]
 position = Vector2(146, 22)
+move_distance = 170.0
 
 [node name="Decore" type="Sprite2D" parent="extras" unique_id=570552302]
+z_index = -1
 position = Vector2(-382, -4)
 scale = Vector2(0.5769231, 0.5769231)
 texture = ExtResource("9_2aecg")
 region_enabled = true
 region_rect = Rect2(0, 0, 40, 39.96645)
 
+[node name="Decore4" type="Sprite2D" parent="extras" unique_id=1314664533]
+z_index = -1
+position = Vector2(-469, -223.00003)
+scale = Vector2(0.5769231, 0.5769231)
+texture = ExtResource("9_2aecg")
+region_enabled = true
+region_rect = Rect2(0, 0, 40, 39.96645)
+
 [node name="Decore2" type="Sprite2D" parent="extras" unique_id=2110205871]
+z_index = -1
 position = Vector2(-33.00003, -4)
+scale = Vector2(0.5769231, 0.5769231)
+texture = ExtResource("9_2aecg")
+region_enabled = true
+region_rect = Rect2(0, 0, 40, 39.96645)
+
+[node name="Decore3" type="Sprite2D" parent="extras" unique_id=669204107]
+z_index = -1
+position = Vector2(87.99999, -213.99998)
 scale = Vector2(0.5769231, 0.5769231)
 texture = ExtResource("9_2aecg")
 region_enabled = true
@@ -225,6 +250,75 @@ region_rect = Rect2(0, 0, 38.910492, 31.644287)
 position = Vector2(-20, 102)
 shape = SubResource("RectangleShape2D_3cfvr")
 
+[node name="buttons" type="Node" parent="." unique_id=2062662745]
+
+[node name="red button" parent="buttons" unique_id=1614478065 node_paths=PackedStringArray("target") instance=ExtResource("13_2aecg")]
+z_index = 1
+position = Vector2(141, 70)
+target = NodePath("../../extras/platform")
+
+[node name="blue button" parent="buttons" unique_id=89938595 node_paths=PackedStringArray("target") instance=ExtResource("15_6dial")]
+position = Vector2(123, -131)
+target = NodePath("../../extras/platform")
+required_element = "water"
+
+[node name="killzone  for both" type="Node" parent="." unique_id=1315494294]
+
+[node name="acid" type="Area2D" parent="killzone  for both" unique_id=1727033071]
+script = ExtResource("15_1s4pk")
+
+[node name="Sprite2D" type="Sprite2D" parent="killzone  for both/acid" unique_id=45483536]
+z_index = -1
+position = Vector2(-361.5, -97.75)
+scale = Vector2(2.3939385, 1.3888888)
+texture = ExtResource("16_7nomh")
+region_enabled = true
+region_rect = Rect2(0, 0, 33.052673, 27.197392)
+
+[node name="Sprite2D2" type="Sprite2D" parent="killzone  for both/acid" unique_id=834023632]
+z_index = -1
+position = Vector2(-283, -97.75)
+scale = Vector2(2.3939385, 1.3888888)
+texture = ExtResource("16_7nomh")
+region_enabled = true
+region_rect = Rect2(0, 0, 33.052673, 27.197392)
+
+[node name="Sprite2D3" type="Sprite2D" parent="killzone  for both/acid" unique_id=804478305]
+z_index = -1
+position = Vector2(-204, -97.75)
+scale = Vector2(2.3939385, 1.3888888)
+texture = ExtResource("16_7nomh")
+region_enabled = true
+region_rect = Rect2(0, 0, 33.052673, 27.197392)
+
+[node name="Sprite2D4" type="Sprite2D" parent="killzone  for both/acid" unique_id=1768587963]
+z_index = -1
+position = Vector2(-126, -97.75)
+scale = Vector2(2.3939385, 1.3888888)
+texture = ExtResource("16_7nomh")
+region_enabled = true
+region_rect = Rect2(0, 0, 33.052673, 27.197392)
+
+[node name="Sprite2D5" type="Sprite2D" parent="killzone  for both/acid" unique_id=700194591]
+z_index = -1
+position = Vector2(-47, -97.75)
+scale = Vector2(2.3939385, 1.3888888)
+texture = ExtResource("16_7nomh")
+region_enabled = true
+region_rect = Rect2(0, 0, 33.052673, 27.197392)
+
+[node name="Sprite2D6" type="Sprite2D" parent="killzone  for both/acid" unique_id=64969836]
+z_index = -1
+position = Vector2(15.750007, -97.75)
+scale = Vector2(1.4696965, 1.3888888)
+texture = ExtResource("16_7nomh")
+region_enabled = true
+region_rect = Rect2(0, 0, 33.052673, 27.197392)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="killzone  for both/acid" unique_id=38847793]
+position = Vector2(-180, -98.5)
+shape = SubResource("RectangleShape2D_lxoxb")
+
 [node name="Camera2D" type="Camera2D" parent="." unique_id=654322100 node_paths=PackedStringArray("player1", "player2")]
 position = Vector2(-118, -21)
 zoom = Vector2(1.2, 1.2)
@@ -235,15 +329,3 @@ limit_bottom = 194
 script = ExtResource("6_fcfvj")
 player1 = NodePath("../players/player 1")
 player2 = NodePath("../players/player 2")
-
-[node name="buttons" type="Node" parent="." unique_id=2062662745]
-
-[node name="red button" parent="buttons" unique_id=1614478065 node_paths=PackedStringArray("target") instance=ExtResource("13_2aecg")]
-z_index = 1
-position = Vector2(141, 70)
-target = NodePath("../../extras/platform")
-
-[node name="blue button" parent="buttons" unique_id=89938595 node_paths=PackedStringArray("target") instance=ExtResource("15_6dial")]
-position = Vector2(123, -90)
-target = NodePath("../../extras/platform")
-required_element = "water"
