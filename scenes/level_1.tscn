@@ -5,13 +5,16 @@
 [ext_resource type="Texture2D" uid="uid://cj5bw6cqcj6r5" path="res://assets/floor.png" id="3_rus8k"]
 [ext_resource type="PackedScene" uid="uid://ciryxru3hdqvr" path="res://scenes/player_1.tscn" id="4_4nkto"]
 [ext_resource type="PackedScene" uid="uid://dijaeeah5iyy6" path="res://scenes/player_2.tscn" id="5_fcfvj"]
+[ext_resource type="Texture2D" uid="uid://cogfyvds5b1xx" path="res://assets/platform.png" id="6_2os1m"]
 [ext_resource type="Script" uid="uid://dbr4tfku0eyyf" path="res://scenes/camera_2d.gd" id="6_fcfvj"]
 [ext_resource type="Texture2D" uid="uid://do52kketl0acj" path="res://assets/start boad.png" id="7_15mv3"]
 [ext_resource type="Script" uid="uid://btu6axwe14mb3" path="res://scenes/killzone.gd" id="8_2y5yt"]
 [ext_resource type="Texture2D" uid="uid://dpgbhl33sobpu" path="res://assets/lava.png" id="8_e3sih"]
+[ext_resource type="Texture2D" uid="uid://b0foieb83kxi2" path="res://assets/decore.png" id="9_2aecg"]
 [ext_resource type="Texture2D" uid="uid://c0rl5qbgw3i3j" path="res://assets/water.png" id="10_2y5yt"]
-[ext_resource type="PackedScene" uid="uid://hs6xeu1w6wup" path="res://scenes/jumper_fire.tscn" id="11_2os1m"]
-[ext_resource type="Texture2D" uid="uid://ca1jaa3ucu4iy" path="res://assets/jumpers.png" id="12_go7sj"]
+[ext_resource type="PackedScene" uid="uid://bmuavj4uoekdo" path="res://scenes/platform.tscn" id="12_7gny6"]
+[ext_resource type="PackedScene" uid="uid://bgj1cxcn1rrwx" path="res://scenes/red_button.tscn" id="13_2aecg"]
+[ext_resource type="PackedScene" uid="uid://db0sfjv0m5uej" path="res://scenes/blue_button.tscn" id="15_6dial"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_4nkto"]
 texture = ExtResource("1_rus8k")
@@ -69,6 +72,17 @@ physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_fcfvj")
 sources/1 = SubResource("TileSetAtlasSource_pa8r4")
 
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_go7sj"]
+texture = ExtResource("6_2os1m")
+texture_region_size = Vector2i(40, 40)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-20, -0.63726044, 20, -0.63726044, 20, 20, -20, 20)
+
+[sub_resource type="TileSet" id="TileSet_lxoxb"]
+tile_size = Vector2i(40, 40)
+physics_layer_0/collision_layer = 1
+sources/0 = SubResource("TileSetAtlasSource_go7sj")
+
 [sub_resource type="SegmentShape2D" id="SegmentShape2D_mel2l"]
 a = Vector2(357, 198)
 b = Vector2(355, -1119)
@@ -104,6 +118,11 @@ rendering_quadrant_size = 40
 format = 2
 layer_0/tile_data = PackedInt32Array(196594, 196609, 3, 196595, 65537, 0, 196596, 65537, 0, 196597, 65537, 0, 196598, 65537, 0, 196599, 65537, 0, 196603, 65537, 0, 196604, 65537, 0, 196605, 65537, 0, 131073, 65537, 0, 131074, 65537, 0, 131075, 65537, 0, 131076, 65537, 0, 131077, 65537, 0, 131078, 65537, 0, 131079, 131073, 3, 262131, 65537, 3, 262132, 65537, 3, 262133, 65537, 3, 262134, 65537, 3, 262136, 65537, 3, 262137, 65537, 3, 262138, 65537, 3, 262139, 65537, 3, 262140, 65537, 3, 262141, 65537, 3, 262142, 65537, 3, 262143, 65537, 3, 196608, 65537, 3, 196609, 65537, 3, 196610, 65537, 3, 196611, 65537, 3, 196612, 65537, 3, 196615, 196609, 2, 196613, 65537, 3, 196614, 65537, 3, 327667, 1, 0, 327666, 1, 0, 327668, 1, 0, 327669, 1, 0, 327670, 1, 0, 327671, 1, 0, 327672, 1, 0, 327673, 1, 0, 327674, 1, 0, 327675, 1, 0, 327676, 1, 0, 327677, 1, 0, 327678, 1, 0, 327679, 1, 0, 262144, 1, 0, 262145, 1, 0, 262146, 1, 0, 262147, 1, 0, 262148, 1, 0, 262149, 1, 0, 262150, 1, 0, 262151, 1, 0, 131080, 1, 0, 196616, 1, 0, 262152, 1, 0, 262130, 65537, 2, 196593, 1, 0, 262129, 1, 0, 327665, 1, 0, 196592, 1, 0, 262128, 1, 0, 327664, 1, 0, 393200, 1, 0, 393201, 1, 0, 393202, 1, 0, 393203, 1, 0, 393204, 1, 0, 393205, 1, 0, 393206, 1, 0, 393207, 1, 0, 393208, 1, 0, 393209, 1, 0, 393210, 1, 0, 393211, 1, 0, 393212, 1, 0, 393213, 1, 0, 393214, 1, 0, 393215, 1, 0, 327680, 1, 0, 327681, 1, 0, 327682, 1, 0, 327683, 1, 0, 327684, 1, 0, 327685, 1, 0, 327686, 1, 0, 327687, 1, 0, 327688, 1, 0, 262153, 1, 0, 327689, 1, 0, 131081, 1, 0, 196617, 1, 0, -65551, 1, 0, -15, 1, 0, 65521, 1, 0, 131057, 1, 0, -14, 196609, 3, 65522, 196609, 3, 131058, 196609, 3, -65550, 1, 2, -65552, 1, 0, -16, 1, 0, 65520, 1, 0, 131056, 1, 0, -65549, 1, 3, -65548, 1, 3, -65547, 1, 3, -65546, 1, 3, -65545, 1, 3, -65544, 1, 3, -65543, 1, 3, -65542, 1, 3, -65541, 1, 3, -65540, 1, 3, -65539, 1, 3, -65538, 1, 3, -65537, 1, 3, -131072, 1, 3, -131071, 1, 3, -131070, 1, 3, -131069, 131073, 2, 262135, 65537, 3, -131065, 131073, 3, -65529, 131073, 3, 7, 131073, 3, 65543, 131073, 3, -131064, 1, 0, -65528, 1, 0, 8, 1, 0, 65544, 1, 0, -131063, 1, 0, -65527, 1, 0, 9, 1, 0, 65545, 1, 0)
 
+[node name="parkour" type="TileMap" parent="tilpmaps" unique_id=1420991429]
+tile_set = SubResource("TileSet_lxoxb")
+rendering_quadrant_size = 40
+format = 2
+
 [node name="static bodies" type="Node" parent="." unique_id=189869470]
 
 [node name="boundaries" type="StaticBody2D" parent="static bodies" unique_id=2131894537]
@@ -117,22 +136,28 @@ shape = SubResource("SegmentShape2D_mel2l")
 position = Vector2(-950, 0)
 shape = SubResource("SegmentShape2D_mel2l")
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=654322100 node_paths=PackedStringArray("player1", "player2")]
-position = Vector2(-118, -21)
-zoom = Vector2(1.2, 1.2)
-limit_left = -599
-limit_top = -1049
-limit_right = 362
-limit_bottom = 194
-script = ExtResource("6_fcfvj")
-player1 = NodePath("../players/player 1")
-player2 = NodePath("../players/player 2")
-
 [node name="extras" type="Node" parent="." unique_id=797842218]
 
 [node name="StartBoad" type="Sprite2D" parent="extras" unique_id=729085137]
 position = Vector2(-501, 60)
 texture = ExtResource("7_15mv3")
+
+[node name="platform" parent="extras" unique_id=2053758029 instance=ExtResource("12_7gny6")]
+position = Vector2(146, 22)
+
+[node name="Decore" type="Sprite2D" parent="extras" unique_id=570552302]
+position = Vector2(-382, -4)
+scale = Vector2(0.5769231, 0.5769231)
+texture = ExtResource("9_2aecg")
+region_enabled = true
+region_rect = Rect2(0, 0, 40, 39.96645)
+
+[node name="Decore2" type="Sprite2D" parent="extras" unique_id=2110205871]
+position = Vector2(-33.00003, -4)
+scale = Vector2(0.5769231, 0.5769231)
+texture = ExtResource("9_2aecg")
+region_enabled = true
+region_rect = Rect2(0, 0, 40, 39.96645)
 
 [node name="killzone for water" type="Node" parent="." unique_id=1795341612]
 
@@ -200,13 +225,24 @@ region_rect = Rect2(0, 0, 38.910492, 31.644287)
 position = Vector2(-20, 102)
 shape = SubResource("RectangleShape2D_3cfvr")
 
-[node name="jumper fire" parent="." unique_id=192925222 instance=ExtResource("11_2os1m")]
-position = Vector2(208, 62)
+[node name="Camera2D" type="Camera2D" parent="." unique_id=654322100 node_paths=PackedStringArray("player1", "player2")]
+position = Vector2(-118, -21)
+zoom = Vector2(1.2, 1.2)
+limit_left = -599
+limit_top = -1049
+limit_right = 362
+limit_bottom = 194
+script = ExtResource("6_fcfvj")
+player1 = NodePath("../players/player 1")
+player2 = NodePath("../players/player 2")
 
-[node name="Jumpers" type="Sprite2D" parent="." unique_id=2013932497]
-modulate = Color(1, 1, 1, 0.5372549)
-position = Vector2(208.00002, 53.000004)
-scale = Vector2(1.2243594, 1.3583335)
-texture = ExtResource("12_go7sj")
-region_enabled = true
-region_rect = Rect2(40.916122, 0, 39.083878, 40.060684)
+[node name="buttons" type="Node" parent="." unique_id=2062662745]
+
+[node name="red button" parent="buttons" unique_id=1614478065 node_paths=PackedStringArray("platform") instance=ExtResource("13_2aecg")]
+z_index = 1
+position = Vector2(141, 70)
+platform = NodePath("../../extras/platform")
+
+[node name="blue button" parent="buttons" unique_id=89938595 node_paths=PackedStringArray("platform") instance=ExtResource("15_6dial")]
+position = Vector2(123, -90)
+platform = NodePath("../../extras/platform")

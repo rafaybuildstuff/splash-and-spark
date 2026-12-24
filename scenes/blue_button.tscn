@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://db0sfjv0m5uej"]
+
+[ext_resource type="Script" uid="uid://da0y6xr05vvck" path="res://scenes/blue_button.gd" id="1_tf2y2"]
+[ext_resource type="Texture2D" uid="uid://bftfvcgkn6oyp" path="res://assets/button.png" id="2_ve5ma"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uyavv"]
+atlas = ExtResource("2_ve5ma")
+region = Rect2(0, 40, 40, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tf2y2"]
+atlas = ExtResource("2_ve5ma")
+region = Rect2(40, 40, 40, 40)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_mel2l"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uyavv")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tf2y2")
+}],
+"loop": 1,
+"name": &"pressed",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3cfvr"]
+size = Vector2(15, 10)
+
+[node name="blue button" type="Area2D" unique_id=89938595]
+script = ExtResource("1_tf2y2")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=875985166]
+scale = Vector2(0.5, 0.5)
+sprite_frames = SubResource("SpriteFrames_mel2l")
+animation = &"idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=827205558]
+position = Vector2(0.5, 5)
+shape = SubResource("RectangleShape2D_3cfvr")
