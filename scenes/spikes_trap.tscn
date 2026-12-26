@@ -1,0 +1,60 @@
+[gd_scene format=3 uid="uid://crcg82sosvtj"]
+
+[ext_resource type="Script" uid="uid://c6fkfoswfj5cn" path="res://spikes_trap.gd" id="1_6f55a"]
+[ext_resource type="Texture2D" uid="uid://c1qikosxsu8mh" path="res://assets/kill zoe.png" id="2_ggdgo"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1qk0i"]
+atlas = ExtResource("2_ggdgo")
+region = Rect2(40, 0, 40, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_df7np"]
+atlas = ExtResource("2_ggdgo")
+region = Rect2(0, 0, 40, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ymrfl"]
+atlas = ExtResource("2_ggdgo")
+region = Rect2(0, 40, 40, 40)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_mel2l"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1qk0i")
+}],
+"loop": 1,
+"name": &"medium spike",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_df7np")
+}],
+"loop": 1,
+"name": &"short spike",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ymrfl")
+}],
+"loop": 1,
+"name": &"tall spike",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mel2l"]
+size = Vector2(7, 33)
+
+[node name="spikes_trap" type="Area2D" unique_id=1727961418]
+script = ExtResource("1_6f55a")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1935181315]
+scale = Vector2(1.5, 1.5)
+sprite_frames = SubResource("SpriteFrames_mel2l")
+animation = &"tall spike"
+autoplay = "short spike"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1792233899]
+position = Vector2(-0.5, 3.75)
+scale = Vector2(1.5, 1.5)
+shape = SubResource("RectangleShape2D_mel2l")

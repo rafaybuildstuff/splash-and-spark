@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://rmsa7802c75h"]
+
+[ext_resource type="Texture2D" uid="uid://cogfyvds5b1xx" path="res://assets/platform.png" id="1_ms375"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mel2l"]
+size = Vector2(91.5, 12)
+
+[node name="moving platform" type="StaticBody2D" unique_id=20995338]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1148637904]
+position = Vector2(26, 9.5)
+scale = Vector2(2.3, 0.575)
+texture = ExtResource("1_ms375")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1090917625]
+position = Vector2(26.25, 15)
+shape = SubResource("RectangleShape2D_mel2l")
