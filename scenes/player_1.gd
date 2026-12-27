@@ -63,13 +63,18 @@ func update_animation(direction: float) -> void:
 		else:
 			anim.play("idle")
 
-func die() -> void:
+func die(triggered_by_other: bool = false) -> void:
 	if is_dead or respawn_timer > 0.0:
 		return
 
 	is_dead = true
 	velocity = Vector2.ZERO
 	collision.set_deferred("disabled", true)
+
+	if not triggered_by_other:
+		for p in get_tree().get_nodes_in_group("players"):
+			if p != self and p.has_method("die"):
+				p.call("die", true)
 
 	if death_tween and death_tween.is_valid():
 		death_tween.kill()
@@ -83,8 +88,11 @@ func die() -> void:
 	death_tween.tween_property(anim, "modulate:a", 0.0, 0.45).set_ease(Tween.EASE_IN)
 
 	await death_tween.finished
-	if is_dead:
-		respawn()
+
+	if not triggered_by_other:
+		var screen = get_tree().get_first_node_in_group("game_over")
+		if screen and screen.has_method("show_game_over"):
+			screen.call("show_game_over", element)
 
 func respawn() -> void:
 	if death_tween and death_tween.is_valid():

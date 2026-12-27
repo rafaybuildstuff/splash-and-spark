@@ -29,7 +29,9 @@ func _on_body_entered(body: Node2D) -> void:
 
 	if _matches_player(body):
 		collected = true
-		print(required_element.to_upper(), " COIN COLLECTED! (+", value, ")")
+		var hud = get_tree().get_first_node_in_group("hud")
+		if hud:
+			hud.add_coin(required_element.to_lower(), value)
 		_play_collect_effect()
 
 func _matches_player(body: Node) -> bool:

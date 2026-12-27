@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://ciabm3gmyfcar"]
+
+[ext_resource type="Script" uid="uid://dnrqwidu7tryg" path="res://game_over_screen.gd" id="1_iwahs"]
+
+[node name="GameOverScreen" type="CanvasLayer" unique_id=905328280]
+script = ExtResource("1_iwahs")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1833491578]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.16098863, 0.093000375, 0.051082596, 1)
+
+[node name="TitleLabel" type="Label" parent="." unique_id=2121141674]
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="PlayAgainButton" type="Label" parent="." unique_id=1936262871]
+offset_right = 40.0
+offset_bottom = 23.0
