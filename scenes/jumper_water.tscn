@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://ba2bmt2phuyxa"]
+
+[ext_resource type="Script" uid="uid://b5gjgxr3vyw3a" path="res://jumper_water.gd" id="1_iaygq"]
+[ext_resource type="Texture2D" uid="uid://ca1jaa3ucu4iy" path="res://assets/jumpers.png" id="2_l2tfm"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mel2l"]
+size = Vector2(40, 22)
+
+[node name="jumper water" type="Area2D" unique_id=1864272651]
+script = ExtResource("1_iaygq")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=671522037]
+texture = ExtResource("2_l2tfm")
+region_enabled = true
+region_rect = Rect2(0, 40.53884, 40.67429, 39.46116)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2537315]
+position = Vector2(0, 6)
+shape = SubResource("RectangleShape2D_mel2l")

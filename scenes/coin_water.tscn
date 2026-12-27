@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://ewkhxscxymyk"]
+
+[ext_resource type="Script" uid="uid://b4aawag578m1u" path="res://coin_water.gd" id="1_bp6ld"]
+[ext_resource type="Texture2D" uid="uid://ch4sh5l2ornjq" path="res://assets/coins.png" id="2_kfykm"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_mel2l"]
+radius = 13.038404
+
+[node name="coin_water" type="Area2D" unique_id=322023734]
+script = ExtResource("1_bp6ld")
+required_element = "water"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2013445096]
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("2_kfykm")
+region_enabled = true
+region_rect = Rect2(38.106014, -0.78340816, 42.133, 42.92299)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1928683270]
+position = Vector2(-1, 2)
+scale = Vector2(0.6, 0.6)
+shape = SubResource("CircleShape2D_mel2l")
