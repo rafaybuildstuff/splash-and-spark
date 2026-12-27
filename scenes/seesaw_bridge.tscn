@@ -1,0 +1,94 @@
+[gd_scene format=3 uid="uid://cj8odl87n4pa"]
+
+[ext_resource type="Script" uid="uid://benw2lufabkf0" path="res://seesaw_bridge.gd" id="1_diqmv"]
+[ext_resource type="Texture2D" uid="uid://bf8rlot80iwtj" path="res://assets/idk the name.png" id="2_0mvse"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wotvd"]
+atlas = ExtResource("2_0mvse")
+region = Rect2(0, 0, 70, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mwli3"]
+atlas = ExtResource("2_0mvse")
+region = Rect2(70, 0, 70, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a6x3r"]
+atlas = ExtResource("2_0mvse")
+region = Rect2(0, 40, 70, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bjyrj"]
+atlas = ExtResource("2_0mvse")
+region = Rect2(70, 40, 70, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o2dea"]
+atlas = ExtResource("2_0mvse")
+region = Rect2(0, 80, 70, 40)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_mel2l"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wotvd")
+}],
+"loop": 1,
+"name": &"flat",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mwli3")
+}],
+"loop": 1,
+"name": &"tilt_left_high",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a6x3r")
+}],
+"loop": 1,
+"name": &"tilt_left_low",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bjyrj")
+}],
+"loop": 1,
+"name": &"tilt_right_high",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o2dea")
+}],
+"loop": 1,
+"name": &"tilt_right_low",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mel2l"]
+size = Vector2(70, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3cfvr"]
+size = Vector2(186, 24)
+
+[node name="SeesawBridge" type="Node2D" unique_id=1886554528]
+script = ExtResource("1_diqmv")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=387172519]
+scale = Vector2(2.5, 2.5)
+sprite_frames = SubResource("SpriteFrames_mel2l")
+animation = &"flat"
+
+[node name="PlankCollider" type="AnimatableBody2D" parent="." unique_id=928399839]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlankCollider" unique_id=2029338968]
+position = Vector2(0, -7.9999995)
+scale = Vector2(2.5, 2.5)
+shape = SubResource("RectangleShape2D_mel2l")
+
+[node name="DetectionArea" type="Area2D" parent="." unique_id=1361347528]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea" unique_id=1049198821]
+position = Vector2(3, -10)
+shape = SubResource("RectangleShape2D_3cfvr")

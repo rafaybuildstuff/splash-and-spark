@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://dyryh21eto0hq"]
+
+[ext_resource type="Script" uid="uid://v7iw3npxvcmp" path="res://carry_block.gd" id="1_j4evk"]
+[ext_resource type="Texture2D" uid="uid://uic82qrwnapr" path="res://assets/block with ami.png" id="2_eexyv"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8yryl"]
+atlas = ExtResource("2_eexyv")
+region = Rect2(0, 40, 40, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hypfl"]
+atlas = ExtResource("2_eexyv")
+region = Rect2(0, 0, 40, 40)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_mel2l"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8yryl")
+}],
+"loop": 1,
+"name": &"broken",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hypfl")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3cfvr"]
+size = Vector2(32, 27)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mel2l"]
+size = Vector2(56, 45)
+
+[node name="carry_block" type="CharacterBody2D" unique_id=1322031641]
+script = ExtResource("1_j4evk")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=762024621]
+sprite_frames = SubResource("SpriteFrames_mel2l")
+animation = &"idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1010222100]
+position = Vector2(0, 6.5)
+shape = SubResource("RectangleShape2D_3cfvr")
+
+[node name="PickupZone" type="Area2D" parent="." unique_id=1616354659]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PickupZone" unique_id=865060054]
+position = Vector2(0, 7)
+shape = SubResource("RectangleShape2D_mel2l")
