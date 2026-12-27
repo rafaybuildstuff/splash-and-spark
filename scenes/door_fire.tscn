@@ -1,0 +1,70 @@
+[gd_scene format=3 uid="uid://b2gobs4dn7ubt"]
+
+[ext_resource type="Script" uid="uid://bumbqn2phbwlv" path="res://door_fire.gd" id="1_qjm22"]
+[ext_resource type="Texture2D" uid="uid://spd8rommbhjm" path="res://assets/doors with animations.png" id="2_ol83p"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_18lau"]
+atlas = ExtResource("2_ol83p")
+region = Rect2(0, 0, 40, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_deg4j"]
+atlas = ExtResource("2_ol83p")
+region = Rect2(40, 0, 40, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eetms"]
+atlas = ExtResource("2_ol83p")
+region = Rect2(80, 0, 40, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h5nki"]
+atlas = ExtResource("2_ol83p")
+region = Rect2(0, 40, 40, 40)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_mel2l"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_18lau")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_deg4j")
+}],
+"loop": 1,
+"name": &"open 1",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eetms")
+}],
+"loop": 1,
+"name": &"open 2 ",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h5nki")
+}],
+"loop": 1,
+"name": &"opened",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mel2l"]
+size = Vector2(40, 40)
+
+[node name="door fire" type="Area2D" unique_id=1494407446]
+script = ExtResource("1_qjm22")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1245524973]
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_mel2l")
+animation = &"idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1178277473]
+scale = Vector2(2, 2)
+shape = SubResource("RectangleShape2D_mel2l")
