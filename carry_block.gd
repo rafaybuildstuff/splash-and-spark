@@ -7,10 +7,12 @@ extends CharacterBody2D
 @export var game_over_delay: float = 0.55
 @export var drop_action: String = "drop_block"   # Set in Input Map (e.g., E key)
 @export var pickup_cooldown: float = 0.4         # Brief delay before picking up again
+@export var break_pitch_jitter: float = 0.08     # Slight random pitch variation
 
 @onready var anim: AnimatedSprite2D = $AnimatedSprite2D
 @onready var collision: CollisionShape2D = $CollisionShape2D
 @onready var pickup_zone: Area2D = $PickupZone
+@onready var break_sfx: AudioStreamPlayer = $BreakSFX
 
 var gravity: float = ProjectSettings.get_setting("physics/2d/default_gravity")
 var p1: CharacterBody2D
@@ -57,7 +59,6 @@ func _physics_process(delta: float) -> void:
 		_drop_and_break()
 		return
 
-	# Check if either player wants to put it down safely
 	if InputMap.has_action(drop_action) and Input.is_action_just_pressed(drop_action):
 		_put_down_safely()
 		return
@@ -118,6 +119,10 @@ func _drop_and_break() -> void:
 
 	if collision:
 		collision.set_deferred("disabled", true)
+
+	if break_sfx and break_sfx.stream:
+		break_sfx.pitch_scale = randf_range(1.0 - break_pitch_jitter, 1.0 + break_pitch_jitter)
+		break_sfx.play()
 
 	if anim and anim.sprite_frames and anim.sprite_frames.has_animation("broken"):
 		anim.play("broken")

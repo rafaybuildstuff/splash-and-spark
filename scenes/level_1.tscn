@@ -30,6 +30,7 @@
 [ext_resource type="PackedScene" uid="uid://ciabm3gmyfcar" path="res://scenes/game_over_screen.tscn" id="27_mmfjm"]
 [ext_resource type="PackedScene" uid="uid://b2gobs4dn7ubt" path="res://scenes/door_fire.tscn" id="28_mbb35"]
 [ext_resource type="PackedScene" uid="uid://cbbshgv8g6f8l" path="res://scenes/door_water.tscn" id="29_iw4em"]
+[ext_resource type="AudioStream" uid="uid://cicmho6063ogn" path="res://music/bg.mp3" id="31_hnsmf"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_4nkto"]
 texture = ExtResource("1_rus8k")
@@ -534,3 +535,8 @@ offset_right = 66.0
 offset_bottom = 25.0
 text = "0/2"
 label_settings = SubResource("LabelSettings_3cfvr")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer" parent="." unique_id=454654990]
+stream = ExtResource("31_hnsmf")
+volume_db = -8.0
+autoplay = true
